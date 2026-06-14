@@ -10,6 +10,7 @@ class ContactResponse(BaseModel):
     name: str
     email: str
     phone: str
+    user_id: str
 
-class Config:
-    from_attributes = True
+    class Config:
+        from_attributes = True

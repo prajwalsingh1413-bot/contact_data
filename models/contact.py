@@ -1,4 +1,5 @@
-from sqlalchemy import Column, String, Integer
+from sqlalchemy import Column, String, ForeignKey
+from sqlalchemy.orm import relationship
 from database import Base
 import uuid
 
@@ -9,3 +10,6 @@ class Contact(Base):
     name = Column(String, nullable=False)
     email = Column(String, nullable=False)
     phone = Column(String, nullable=False)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+
+    user = relationship("User", back_populates="contacts")
